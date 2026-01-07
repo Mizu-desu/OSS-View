@@ -1,0 +1,62 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  tomcat:
+    max-swallow-size: -1           # 不限制POST请求大小
+    max-http-form-post-size: -1    # 不限制表单POST大小
+    connection-timeout: 600000     # 连接超时10分钟
+
+spring:
+  application:
+    name: oss-user-service
+  
+  servlet:
+    multipart:
+      max-file-size: 5GB        # 单个文件最大5GB
+      max-request-size: 5GB     # 整个请求最大5GB
+      enabled: true
+      file-size-threshold: 0    # 直接写入磁盘，不占用内存
+  
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/OSS?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: zhusirui1701
+
+# MyBatis-Plus 配置
+mybatis-plus:
+  configuration:
+    # 启用驼峰命名自动映射：database_column -> databaseColumn
+    map-underscore-to-camel-case: true
+    # 打印 SQL 日志
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 主键类型：自增
+      id-type: auto
+      # 逻辑删除字段
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  # Mapper XML 文件位置
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体扫描路径
+  type-aliases-package: cn.edu.zjut.oss.userservice.entity
+  
+  data:
+    redis:
+      database: 0
+      host: localhost
+      port: 6379
+      password: zhusirui1701
+      timeout: 5s
+
+jwt:
+  secret: OSSFileManagementSystemSecretKeyForJWTToken2024
+  expiration: 86400000
+
+file:
+  upload:
+    path: ./uploads
+    max-size: 104857600
